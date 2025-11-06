@@ -1,13 +1,18 @@
 import React, { useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, NavLink, useLocation } from "react-router-dom";
 import Step1Paciente from "./components/Step1Paciente";
 import Step2Tutor from "./components/Step2Tutor";
 import Step3Medica from "./components/Step3Medica";
 import Step4Clinica from "./components/Step4Clinica";
 import Step5Confirmacion from "./components/Step5Confirmacion";
+import IndexPage from "./pages/IndexPage";
+import LoginPage from "./pages/LoginPage";
 import ComprobantesPage from "./pages/ComprobantesPage";
 import "./App.css";
 
+// -----------------------------
+// FORMULARIO DE ENTREVISTA
+// -----------------------------
 function EntrevistaForm() {
   const [step, setStep] = useState(1);
 
@@ -32,13 +37,13 @@ function EntrevistaForm() {
         boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
         fontFamily: "Arial, sans-serif",
         color: "#000",
-        boxSizing: "border-box,"
       }}
     >
       <h2 style={{ textAlign: "center", color: "#4b2e83", marginBottom: "25px" }}>
         Entrevista Tika
       </h2>
 
+      {/* Indicador de pasos */}
       <div
         style={{
           display: "flex",
@@ -89,17 +94,66 @@ function EntrevistaForm() {
   );
 }
 
+// -----------------------------
+// APP PRINCIPAL
+// -----------------------------
+function AppContent() {
+  const location = useLocation();
+
+  // Solo mostrar el nav si NO estamos en "/" o "/login"
+  const hideNav = location.pathname === "/" || location.pathname === "/login";
+
+  return (
+    <>
+      {!hideNav && (
+        <nav
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            gap: "20px",
+            backgroundColor: "#d8b4fe",
+            padding: "15px",
+            borderBottom: "3px solid #a855f7",
+          }}
+        >
+          <NavLink
+            to="/entrevista"
+            style={({ isActive }) => ({
+              color: isActive ? "#4b2e83" : "white",
+              textDecoration: isActive ? "underline" : "none",
+              fontWeight: "bold",
+            })}
+          >
+            Entrevista
+          </NavLink>
+
+          <NavLink
+            to="/comprobantes"
+            style={({ isActive }) => ({
+              color: isActive ? "#4b2e83" : "white",
+              textDecoration: isActive ? "underline" : "none",
+              fontWeight: "bold",
+            })}
+          >
+            Comprobantes
+          </NavLink>
+        </nav>
+      )}
+
+      <Routes>
+        <Route path="/" element={<IndexPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/entrevista" element={<EntrevistaForm />} />
+        <Route path="/comprobantes" element={<ComprobantesPage />} />
+      </Routes>
+    </>
+  );
+}
+
 export default function App() {
   return (
     <Router>
-      <div style={{ textAlign: "center", marginTop: "20px" }}>
-        <Link to="/" style={{ margin: "10px" }}>🏠 Entrevista</Link>
-        <Link to="/comprobantes" style={{ margin: "10px" }}>🧾 Comprobantes</Link>
-      </div>
-      <Routes>
-        <Route path="/" element={<EntrevistaForm />} />
-        <Route path="/comprobantes" element={<ComprobantesPage />} />
-      </Routes>
+      <AppContent />
     </Router>
   );
 }

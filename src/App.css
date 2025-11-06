@@ -1,4 +1,4 @@
-/* 🌸 Fondo general */
+/* Fondo general */
 body {
   background-color: #fbf6ff;
   font-family: "Arial", sans-serif;
@@ -10,7 +10,7 @@ body {
   padding: 0;
 }
 
-/* 🌸 Contenedor principal del formulario */
+/* Contenedor principal del formulario */
 .form-container {
   background-color: #fdf6fb;
   padding: 40px 30px;
@@ -23,7 +23,7 @@ body {
   box-sizing: border-box;
 }
 
-/* 🌸 Contenedor de cada paso */
+/* Contenedor de cada paso */
 .step-box {
   background-color: #ffffff;
   padding: 25px;
@@ -33,7 +33,7 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* 🌸 Barra de progreso */
+/* Barra de progreso */
 .progress-bar {
   display: flex;
   justify-content: space-between;
@@ -68,7 +68,7 @@ body {
   background-color: #d79ce7;
 }
 
-/* 🌸 Formularios */
+/* Formularios */
 form {
   display: flex;
   flex-direction: column;
@@ -84,7 +84,7 @@ label {
   text-align: left;
 }
 
-/* 🌸 Inputs, selects y textareas iguales */
+/* Inputs, selects y textareas iguales */
 input,
 select,
 textarea {
@@ -113,7 +113,7 @@ textarea:focus {
   box-shadow: 0 0 8px #e5ccff;
 }
 
-/* 🌸 Botones Anterior / Siguiente */
+/* Botones Anterior / Siguiente */
 .buttons {
   display: flex;
   justify-content: center;
@@ -155,7 +155,7 @@ button.prev:hover {
   background-color: #e0bdf2;
 }
 
-/* 🌸 Enlaces de navegación */
+/* Enlaces de navegación */
 a {
   text-decoration: none;
   color: #4b2e83;
